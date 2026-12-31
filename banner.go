@@ -15,5 +15,5 @@ func printBanner() {
 /____/
 
 `)
-	fmt.Fprint(os.Stderr, "    "+VersionString()+" with <3 by @ayuxsec\n\n")
+	fmt.Fprint(os.Stderr, "    "+VersionString()+" with <3 by @ayuxsys\n\n")
 }

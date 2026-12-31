@@ -1,14 +1,15 @@
 # gomd
 
 <p>
-    <a href="https://github.com/ayuxsys/gomd/releases"><img src="https://img.shields.io/github/release/ayuxsys/gomd.svg" alt="Latest Release"></a>
+    <a href="https://github.com/ayuxsys/gomd/releases"><img src="https://img.shields.io/github/v/release/ayuxsys/gomd?label=release" alt="Version"></a>
+    <img src="https://img.shields.io/github/license/ayuxsys/gomd?style=flat-square">
+    <img src="https://img.shields.io/github/go-mod/go-version/ayuxsys/gomd?style=flat-square">
     <a href="https://pkg.go.dev/github.com/ayuxsys/gomd"><img src="https://pkg.go.dev/badge/github.com/ayuxsys/gomd.svg" alt="Go Reference"></a>
-    <a href="https://goreportcard.com/report/github.com/ayuxsys/gomd"><img src="https://goreportcard.com/badge/github.com/ayuxsys/gomd" alt="Go Report Card"></a>
 </p>
 
 Turn a folder of Markdown into a browsable website, right from your terminal. 📚
 
-![preview](assets/help.svg)
+![preview](assets/preview.png)
 
 Point `gomd` at a directory and it converts every `.md` file to HTML with
 GitHub styling and a file-tree sidebar. Then it can serve the result, too.
@@ -49,8 +50,11 @@ Convert a folder and serve it with one command:
 ```bash
 gomd -t docs -s
 ```
+
 ![gomd converting and serving a folder](assets/usage-demo.gif)
+
 Then visit `http://localhost:8000` and open your docs:
+
 ![A converted page with the file tree sidebar](assets/web-preview.png)
 You can also run each step on its own:
 ```bash
