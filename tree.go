@@ -3,6 +3,7 @@ package main
 import (
 	"html/template"
 	"net/url"
+	"path/filepath"
 	"sort"
 	"strings"
 )
@@ -24,6 +25,7 @@ func BuildTree(paths []string) []*Node {
 	root := &Node{IsDir: true}
 
 	for _, p := range paths {
+		p = filepath.Join(basePath, p)
 		parts := strings.Split(strings.Trim(p, "/"), "/")
 		cur := root
 
