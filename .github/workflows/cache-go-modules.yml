@@ -1,0 +1,20 @@
+name: Warm Go Module Cache
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  warm-cache:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Warm Cache
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          go mod download github.com/ayuxsys/gomd@"$TAG"
