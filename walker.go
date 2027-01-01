@@ -28,7 +28,7 @@ func walkAndProcess(dir string) error {
 		}
 
 		if d.IsDir() {
-			if slices.Contains(skipDirsSlice, d.Name()) {
+			if slices.Contains(skipDirsSlice, d.Name()) || path == outputFolder {
 				log.Info.Printf("skipped blacklisted directory %q", path)
 				return filepath.SkipDir
 			}
