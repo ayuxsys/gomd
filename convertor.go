@@ -24,9 +24,9 @@ var (
 	markedPageTemplate = parsePage("marked.html")
 )
 
-// parsePage parses a page together with the shared sidebar.
+// parsePage parses a page together with the shared sidebars.
 func parsePage(name string) *template.Template {
-	return template.Must(template.ParseFS(templateFS, "templates/"+name, "templates/sidebar.html"))
+	return template.Must(template.ParseFS(templateFS, "templates/"+name, "templates/nav-sidebar.html", "templates/content-sidebar.html"))
 }
 
 // convertMarkdownToHTML uses marked by default unless --github is set.

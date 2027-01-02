@@ -11,7 +11,8 @@
       crossorigin="anonymous"
       referrerpolicy="no-referrer"
   />
-  {{template "sidebar-css"}}
+  {{template "nav-sidebar-css"}}
+  {{template "content-sidebar-css"}}
   <link rel="stylesheet" href="https://esm.sh/@wooorm/starry-night@3/style/both">
 </head>
 <body>
@@ -23,7 +24,8 @@
       <a href="https://github.com/ayuxsys" target="_blank" rel="noopener">@ayuxsys</a>
     </footer>
   </div>
-  {{template "sidebar-js"}}
+  {{template "nav-sidebar-js"}}
+  {{template "content-sidebar-js"}}
   <script type="module">
     import { common, createStarryNight } from 'https://esm.sh/@wooorm/starry-night@3?bundle';
     import { toDom } from 'https://esm.sh/hast-util-to-dom@4?bundle';
