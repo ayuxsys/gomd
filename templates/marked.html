@@ -1,49 +1,52 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>gomd</title>
-  <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/5.9.0/github-markdown.css"
-      integrity="sha512-Bd/RX8s9u+drmrbStb97epNeqa2iINwkWTPadQUvBNkcBmwFoHPWKEU5LnMsZLDR3JJ0fqAD1aksFPXBm50Xzw=="
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
-  />
-  {{template "nav-sidebar-css"}}
-  {{template "content-sidebar-css"}}
-  <link rel="stylesheet" href="https://esm.sh/@wooorm/starry-night@3/style/both">
-</head>
-<body>
-  {{template "sidebar" .Tree}}
-  <div class="content">
-    <article class="markdown-body">{{.MarkdownHTML}}</article>
-    <footer>
-      Made with ♥️ by
-      <a href="https://github.com/ayuxsys" target="_blank" rel="noopener">@ayuxsys</a>
-    </footer>
-  </div>
-  {{template "nav-sidebar-js"}}
-  {{template "content-sidebar-js"}}
-  <script type="module">
-    import { common, createStarryNight } from 'https://esm.sh/@wooorm/starry-night@3?bundle';
-    import { toDom } from 'https://esm.sh/hast-util-to-dom@4?bundle';
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>gomd</title>
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/5.9.0/github-markdown.css"
+            integrity="sha512-Bd/RX8s9u+drmrbStb97epNeqa2iINwkWTPadQUvBNkcBmwFoHPWKEU5LnMsZLDR3JJ0fqAD1aksFPXBm50Xzw=="
+            crossorigin="anonymous"
+            referrerpolicy="no-referrer"
+        />
+        {{template "nav-sidebar-css"}} {{template "content-sidebar-css"}}
+        <link
+            rel="stylesheet"
+            href="https://esm.sh/@wooorm/starry-night@3/style/both"
+        />
+    </head>
+    <body>
+        {{template "sidebar" .Tree}}
+        <div class="content">
+            <article class="markdown-body">{{.MarkdownHTML}}</article>
+            {{template "footer"}}
+        </div>
+        {{template "nav-sidebar-js"}} {{template "content-sidebar-js"}}
+        <script type="module">
+            import {
+                common,
+                createStarryNight,
+            } from "https://esm.sh/@wooorm/starry-night@3?bundle";
+            import { toDom } from "https://esm.sh/hast-util-to-dom@4?bundle";
 
-    const starryNight = await createStarryNight(common);
+            const starryNight = await createStarryNight(common);
 
-    for (const code of document.querySelectorAll('pre code[class*="language-"]')) {
-      const language = Array.from(code.classList)
-        .find(name => name.startsWith('language-'))
-        ?.slice('language-'.length);
-      if (!language) continue;
+            for (const code of document.querySelectorAll(
+                'pre code[class*="language-"]',
+            )) {
+                const language = Array.from(code.classList)
+                    .find((name) => name.startsWith("language-"))
+                    ?.slice("language-".length);
+                if (!language) continue;
 
-      const scope = starryNight.flagToScope(language);
-      if (!scope) continue;
+                const scope = starryNight.flagToScope(language);
+                if (!scope) continue;
 
-      const tree = starryNight.highlight(code.textContent, scope);
-      code.replaceChildren(toDom(tree, { fragment: true }));
-    }
-  </script>
-</body>
+                const tree = starryNight.highlight(code.textContent, scope);
+                code.replaceChildren(toDom(tree, { fragment: true }));
+            }
+        </script>
+    </body>
 </html>
